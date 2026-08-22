@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bolsonaretes - Transformo sua foto ao lado do Capitão!</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: #f4f7f2; color: #1a1a1a; }
+  .container { max-width: 960px; margin: 0 auto; padding: 20px; }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(180deg, #14421b 0%, #1b5e20 100%);
+    color: #fff;
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 5px solid #fdd835;
+    position: relative;
+  }
+  header h1 { font-size: 2.2rem; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
+  header p { font-size: 1.1rem; margin-top: 8px; font-weight: 500; }
+  header .badge {
+    display: inline-block;
+    margin-top: 12px;
+    background: #fdd835;
+    color: #1b5e20;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  /* SELO */
+  .seal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 90px;
+    height: 90px;
+    background: #fdd835;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 900;
+    font-size: 0.75rem;
+    color: #1b5e20;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    transform: rotate(12deg);
+    border: 3px solid #fff;
+  }
+
+  /* BLOCOS */
+  .card {
+    background: linear-gradient(180deg, #1b5e20, #14421b);
+    color: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    margin-top: 24px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  }
+  .card h2 {
+    font-size: 1.3rem;
+    color: #fdd835;
+    margin-bottom: 12px;
+    border-left: 6px solid #fdd835;
+    padding-left: 12px;
+  }
+
+  /* ANTES / DEPOIS VISUAL */
+  .visual-transformation {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .visual-box {
+    flex: 1 1 260px;
+    max-width: 320px;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    background: #e8f5e9;
+    border: 3px dashed #2e7d32;
+  }
+  .visual-box.before { border-color: #fdd835; background: #fffde7; }
+  .visual-box.after { border-color: #1b5e20; background: #e8f5e9; }
+  .visual-box .emoji { font-size: 5rem; display: block; margin-bottom: 10px; }
+  .visual-box h3 { font-size: 1.1rem; color: #1b5e20; margin-bottom: 8px; }
+  .visual-box p { font-size: 0.95rem; color: #2e2e2e; }
+  .arrow-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: #1b5e20;
+  }
+
+  /* PASSOS */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+  .step {
+    color: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    position: relative;
+    background: url('bandeira.jpg') center/cover no-repeat;
+    border: 3px solid #1b5e20;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .step .num {
+    position: absolute;
+    top: -10px;
+    left: 12px;
+    background: #fdd835;
+    color: #1b5e20;
+    font-weight: 900;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+  }
+  .step h3 { margin: 8px 0 6px; font-size: 1rem; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+  .step p { font-size: 0.9rem; opacity: 0.95; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+
+  /* PREÇO */
+  .price-block {
+    text-align: center;
+    background: #fff;
+    border: 3px solid #1b5e20;
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 24px;
+    color: #1b5e20;
+  }
+  .price-layout {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .price-image {
+    flex: 0 0 auto;
+    text-align: center;
+  }
+  .price-image img {
+    width: 180px;
+    height: auto;
+    border-radius: 12px;
+    border: 3px solid #fdd835;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+  .price-phrase {
+    margin-top: 10px;
+    font-weight: 800;
+    font-style: italic;
+    color: #fdd835;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  }
+  .price-content {
+    flex: 1 1 260px;
+    max-width: 420px;
+    text-align: left;
+  }
+  .price-label { font-size: 1rem; color: #2e2e2e; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+  .price-value { font-size: 3rem; font-weight: 900; color: #1b5e20; margin: 8px 0; }
+  .price-value span { font-size: 1.2rem; color: #555; }
+  .price-cta {
+    display: inline-block;
+    margin-top: 12px;
+    background: #fdd835;
+    color: #1b5e20;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+  .benefits {
+    margin-top: 14px;
+    text-align: left;
+    display: inline-block;
+  }
+  .benefits li { margin: 6px 0; list-style: none; display: flex; align-items: center; gap: 8px; }
+  .benefits li::before { content: none; }
+  .benefits li img { width: 20px; height: 20px; flex-shrink: 0; }
+
+  /* GARANTIA */
+  .guarantee {
+    background: #fdd835;
+    color: #1b5e20;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 24px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    border: 3px solid #1b5e20;
+  }
+
+  /* ANTES / DEPOIS COM IMAGENS */
+  .visual-transformation-images {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .visual-image {
+    flex: 1 1 260px;
+    max-width: 320px;
+    text-align: center;
+  }
+  .visual-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 4px solid #1b5e20;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    display: block;
+  }
+  .visual-image.before img { border-color: #fdd835; }
+  .visual-image.after img { border-color: #1b5e20; }
+  .visual-image span {
+    display: block;
+    margin-top: 10px;
+    font-weight: 900;
+    color: #1b5e20;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* CTA WHATSAPP COM IMAGEM */
+  .cta-whatsapp {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+  }
+  .cta-whatsapp a {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: #25d366;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.05rem;
+    box-shadow: 0 6px 14px rgba(37,211,102,0.35);
+    transition: transform 0.2s;
+  }
+  .cta-whatsapp a:hover { transform: translateY(-2px); }
+  .cta-whatsapp img {
+    height: 52px;
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  }
+  .cta-whatsapp span {
+    color: #fff;
+    line-height: 1.3;
+  }
+  .cta-whatsapp small {
+    opacity: 0.95;
+    font-weight: 700;
+  }
+
+  /* RODAPÉ */
+  footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    font-size: 0.85rem;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+  <!-- Áudio ambiente -->
+  <audio id="bgAudio" autoplay loop playsinline style="display:none;">
+    <source src="somdefundo.mp3" type="audio/mpeg" />
+  </audio>
+  <script>
+    (function() {
+      var audio = document.getElementById('bgAudio');
+      if (!audio) return;
+      audio.volume = 1.0;
+      function attempt() {
+        audio.play().catch(function(){});
+      }
+      attempt();
+      ['click','touchstart','keydown','scroll'].forEach(function(evt) {
+        document.addEventListener(evt, function() {
+          if (audio.paused) attempt();
+        }, { once: true });
+      });
+      setInterval(function() {
+        if (audio.paused) attempt();
+      }, 2000);
+    })();
+  </script>
+
+  <header>
+    <img src="logotipo.png" alt="Bolsonaretes" style="height:90px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.3));" />
+    <p style="margin-top:12px;font-weight:600;">Transformo sua foto ao lado do Capitão usando Inteligência Artificial Exclusiva!</p>
+  </header>
+
+  <div class="container">
+    <!-- Antes / Depois visual com imagens reais -->
+    <div class="card">
+      <h2>Antes e Depois</h2>
+      <div class="visual-transformation-images">
+        <div class="visual-image before">
+          <img src="antes.jpeg" alt="Antes" />
+          <span>Antes</span>
+        </div>
+        <div class="arrow-center">
+          <img src="seta.png" alt="Transformação" style="width:100px;height:auto;" />
+        </div>
+        <div class="visual-image after">
+          <img src="depois.jpeg" alt="Depois" />
+          <span>Depois</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Como funciona -->
+    <div class="card">
+      <h2>Funciona assim</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <h3>Envie sua foto</h3>
+          <p>Você envia uma foto sua para começarmos.</p>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <h3>Transformo com IA</h3>
+          <p>Uso uma ferramenta exclusiva de IA para montar a foto ao lado do Capitão.</p>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <h3>Entrega rápida</h3>
+          <p>Entrego pronta em poucos minutos.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Preço -->
+    <div class="price-block">
+      <div class="price-layout">
+        <div class="price-image">
+          <img src="bolsonarorosto.jpg" alt="Bolsonaro" />
+          <div class="price-phrase">"Brasil acima de tudo, Deus acima de todos."</div>
+        </div>
+        <div class="price-content">
+          <div class="price-label">Pagamento único</div>
+          <div class="price-value"><span>R$</span> 22,00</div>
+          <div class="price-cta">Valor simbólico</div>
+          <ul class="benefits">
+            <li><img src="checked.png" alt="check" /> Resultado realista e de alta qualidade</li>
+            <li><img src="checked.png" alt="check" /> Privacidade total: sua foto não é compartilhada</li>
+            <li><img src="checked.png" alt="check" /> Entrega rápida</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Garantia -->
+    <div class="guarantee">
+      🤝 Só paga depois de receber o resultado! Sua satisfação é garantida!
+    </div>
+
+    <!-- CTA WhatsApp com imagem -->
+    <div class="cta-whatsapp">
+      <a href="https://wa.me/5511964517289?text=Ol%C3%A1%2C%20quero%20minha%20foto%20ao%20lado%20do%20Capit%C3%A3o!" target="_blank" rel="noopener">
+        <img src="whatsapp.png" alt="WhatsApp" />
+        <span>Pronto para sua foto ao lado do Capitão?<br><small>Chame agora e garanta a sua!</small></span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    © Bolsonaretes • Inteligência Artificial Exclusiva • Fotos exclusivas e de alta qualidade
+  </footer>
+</body>
+</html>
